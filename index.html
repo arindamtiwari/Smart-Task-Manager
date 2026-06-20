@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, smart task manager web application featuring local storage, sorting, priorities, categories, light/dark themes, and micro-animations.">
+    <title>Smart Task Manager</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h1>Smart Tasks</h1>
+            </div>
+            
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle visual theme">
+                <!-- Moon Icon (Visible in Light Mode) -->
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <!-- Sun Icon (Visible in Dark Mode) -->
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </header>
+
+        <!-- Dynamic Metrics Grid -->
+        <section class="metrics-grid">
+            <div class="metric-card card-total">
+                <div class="metric-info">
+                    <span class="metric-label">All Tasks</span>
+                    <h2 id="stats-total" class="metric-value">0</h2>
+                </div>
+                <div class="metric-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8"/><path d="M3 10V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 14h7"/></svg>
+                </div>
+            </div>
+            <div class="metric-card card-pending">
+                <div class="metric-info">
+                    <span class="metric-label">Pending</span>
+                    <h2 id="stats-pending" class="metric-value">0</h2>
+                </div>
+                <div class="metric-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </div>
+            <div class="metric-card card-completed">
+                <div class="metric-info">
+                    <span class="metric-label">Completed</span>
+                    <h2 id="stats-completed" class="metric-value">0</h2>
+                </div>
+                <div class="metric-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Form & Controls -->
+        <main class="main-content">
+            <section class="input-section">
+                <form id="task-form" class="task-form">
+                    <div class="input-wrapper">
+                        <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" required>
+                    </div>
+                    <div class="controls-wrapper">
+                        <div class="select-wrapper">
+                            <select id="task-priority" aria-label="Task Priority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="task-submit" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>Add Task</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filters & Search Section -->
+            <section class="filters-search-section">
+                <div class="search-and-priority">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="task-search" placeholder="Search tasks..." autocomplete="off">
+                    </div>
+                    
+                    <div class="filter-priority-wrapper">
+                        <select id="filter-priority" aria-label="Filter by Priority">
+                            <option value="all">All Priorities</option>
+                            <option value="low">Low Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <nav class="filter-tabs" aria-label="Task status filters">
+                    <button id="filter-all" class="tab-btn active" data-filter="all">All</button>
+                    <button id="filter-pending" class="tab-btn" data-filter="pending">Pending</button>
+                    <button id="filter-completed" class="tab-btn" data-filter="completed">Completed</button>
+                </nav>
+            </section>
+
+            <!-- Tasks Container -->
+            <section class="tasks-section">
+                <!-- Task list dynamic content goes here -->
+                <ul id="task-list" class="task-list"></ul>
+
+                <!-- Empty State Illustration -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>No tasks found</h3>
+                    <p>Add a task to get started, or adjust your active filters.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JS Entry Point -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
